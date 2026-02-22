@@ -12,7 +12,11 @@ permissions: {}
 
 jobs:
   wasm:
+    name: Build WASM
     runs-on: ubuntu-24.04
+    concurrency:
+      group: release-wasm-${{ github.ref }}
+      cancel-in-progress: true
     permissions:
       contents: read
 
@@ -41,7 +45,11 @@ jobs:
           path: ./target/wasm32-unknown-unknown/release/directory.wasm.gz
 
   candid:
+    name: Generate Candid
     runs-on: ubuntu-24.04
+    concurrency:
+      group: release-candid-${{ github.ref }}
+      cancel-in-progress: true
     permissions:
       contents: read
     strategy:
@@ -65,9 +73,13 @@ jobs:
           path: ./src/${{ matrix.target }}/${{ matrix.name }}
 
   release:
+    name: Publish Release
     runs-on: ubuntu-24.04
+    concurrency:
+      group: release-publish-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
-      contents: write
+      contents: write # Required to create/update the GitHub Release and/or upload release assets.
     needs: ['wasm', 'candid']
     steps:
       - name: Checkout
