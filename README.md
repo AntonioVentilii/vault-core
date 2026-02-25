@@ -90,7 +90,7 @@ To upload an actual file from your local filesystem:
 Vault Core features a robust integration test suite powered by `pocket-ic`.
 
 ```bash
-./scripts/test-integration.sh
+./scripts/test.integration.sh
 ```
 
 For more details on the testing infrastructure, cross-canister flows, and how to contribute, see [HACKING.md](file:///Users/antonio.ventilii/projects/vault-core/HACKING.md).

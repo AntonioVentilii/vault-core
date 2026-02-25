@@ -11,7 +11,7 @@ Vault Core uses `pocket-ic` for robust integration testing of the canister syste
 To run the integration tests, use the provided automation script. This script handles the installation of the `pocket-ic` server and sets up the required environment variables.
 
 ```bash
-./scripts/test-integration.sh
+./scripts/test.integration.sh
 ```
 
 The script will:
